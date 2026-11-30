@@ -1,5 +1,7 @@
 // 旋转卡壳
 // 优先级 S
+// 适用 平面点集求最远点对，可先去掉凸包内部的点。
+// 用法 先 hull(a)，再把逆时针凸包给 diameter，得到最远距离的平方。
 // 共用 P、cross、dis2。严格逆时针凸包，返回直径平方。
 long double diameter(const vector<P> &a) {
     int n=a.size(),j=1;

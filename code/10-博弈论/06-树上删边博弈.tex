@@ -1,5 +1,7 @@
 % 树上删边博弈
 \noindent 优先级 A*。\par
+\noindent\textbf{适用}\quad 接地结构是树或彼此独立的森林，玩家可删任意边。\par
+\noindent\textbf{用法}\quad 叶子置零，向上把各儿子的 SG 加一后异或。多棵树的根值再异或，总值零为必败。\par
 只保留与根相连的部分，每步删一条边。叶子 SG 为 $0$，
 $G(u)=\bigoplus_{v\text{ 是 }u\text{ 的儿子}}(G(v)+1)$。
 每棵树分别计算，最后异或根的 SG 值。

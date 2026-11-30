@@ -1,5 +1,7 @@
 // 一般图匹配（带花树）
 // 优先级 B*
+// 适用 无向图不能假定为二分图，求无权最大匹配的边数。
+// 用法 Blossom 对象 init(n)、add(u,v) 后 solve()。mate[u]=0 表示未匹配。
 // 无向一般图无权最大匹配，O(n^3)。mate[u]=0 表示未匹配。
 class Blossom {
     vector<int> g[N];

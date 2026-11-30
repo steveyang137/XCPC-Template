@@ -1,5 +1,7 @@
 // 树上莫队
 // 优先级 B*
+// 适用 静态树上离线统计路径不同颜色数，可以用双倍 DFS 序维护奇偶性。
+// 用法 tot 清零后 dfs(root,0)，用 make_query(u,v,lca(u,v),id) 生成询问。离散化颜色后 solve(m,a,q)。
 // 树路径不同颜色数，外部提供 lca(u,v)，a 已离散化。
 vector<int> g[N];
 int in[N],out[N],e[N*2],cnt[N],ans[M],tot;

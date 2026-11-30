@@ -1,5 +1,7 @@
 // 动态点分治
 // 优先级 B*
+// 适用 边权非负的静态树上点可反复激活或关闭，需要最近激活点距离。
+// 用法 init(n)、add 加边、build()，modify(u,true/false) 设状态，query(u) 无激活点时返回 -1。
 // 边权非负。修改点的激活状态，询问最近激活点距离。
 class Centroid {
     static constexpr int L=20;

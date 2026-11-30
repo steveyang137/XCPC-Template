@@ -1,5 +1,7 @@
 // KD Tree
 // 优先级 B*
+// 适用 静态二维点集上多次查询最近邻，查询点不必在集合内。
+// 用法 以 KDTree::P p[1..n] 调 init(n,p)，query({x,y}) 返回最近距离的平方，空集合返回无穷。
 // 静态二维最近点。距离平方使用 long double，支持重合点。
 class KDTree {
 public:

@@ -1,5 +1,7 @@
 % Catalan 数
 \noindent 优先级 S*。\par
+\noindent\textbf{适用}\quad 计数合法括号、固定中序下的二叉树形态，或限制在对角线一侧的单调路径。\par
+\noindent\textbf{用法}\quad 先建立和括号序或格路的对应，算出参数 $n$。模意义下可用组合数差式。\par
 $C_0=1$ 且 $C_{n+1}=\sum_{i=0}^n C_iC_{n-i}$。
 \[
   C_n=\frac1{n+1}\binom{2n}n=\binom{2n}n-\binom{2n}{n+1}.

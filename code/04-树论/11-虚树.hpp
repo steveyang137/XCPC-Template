@@ -1,5 +1,7 @@
 // 虚树
 // 优先级 S*
+// 适用 树上每次询问只关心少数关键点，要保留它们之间的祖先关系。
+// 用法 准备 dfn 和 lca，build(a,root) 返回祖先到后代的边并写回根。无权树用深度差得到路径长度。
 // 外部提供 dfn、lca；用 HLD 时可引用 hld.dfn。返回虚树有向边；根也写回 root。
 vector<array<int,2> > build(vector<int> a,int &root) {
     root=0;

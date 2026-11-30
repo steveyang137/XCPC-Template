@@ -1,4 +1,5 @@
 import hashlib
+from datetime import datetime, timezone
 import os
 from pathlib import Path
 import re
@@ -169,6 +170,23 @@ class GenerateTests(unittest.TestCase):
         self.assertEqual(first[1], second[1])
         self.assertIn(r"\NotebookCommit}{0123456789ab}", first[2])
         self.assertIn(r"\NotebookCommit}{abcdef012345}", second[2])
+
+    def test_build_date_uses_utc_plus_eight_without_changing_the_id(self):
+        self.source("source.hpp", b"example")
+        path = self.root / "build/version.tex"
+        before = datetime(2026, 11, 30, 15, 59, tzinfo=timezone.utc)
+        after = datetime(2026, 11, 30, 16, 0, tzinfo=timezone.utc)
+        with patch.object(generate, "datetime") as clock:
+            clock.now.side_effect = [before.astimezone(generate.BUILD_TIMEZONE),
+                                     after.astimezone(generate.BUILD_TIMEZONE)]
+            self.index()
+            first = path.read_text(encoding="ascii").splitlines()
+            self.index()
+            second = path.read_text(encoding="ascii").splitlines()
+            clock.now.assert_called_with(generate.BUILD_TIMEZONE)
+        self.assertEqual(first[1], second[1])
+        self.assertIn(r"\newcommand{\NotebookDate}{2026-11-30}", first)
+        self.assertIn(r"\newcommand{\NotebookDate}{2026-12-01}", second)
 
     def test_added_moved_deleted_and_edited_sources_are_reflected(self):
         original = self.source("A/old.cpp", b"first")

@@ -1,5 +1,7 @@
 // 树哈希
 // 优先级 S*
+// 适用 比较儿子无序的有根树形状，可接受极小的哈希碰撞概率。
+// 用法 同批保持 seed 一致，建好 g 后比较 dfs(root,0)。无根树取每个重心为根再比较。
 // 有根树同构哈希。同批比较使用同一个随机种子。
 vector<int> g[N];
 uint64_t seed=chrono::steady_clock::now().time_since_epoch().count();

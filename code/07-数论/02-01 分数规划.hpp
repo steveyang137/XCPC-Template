@@ -1,5 +1,7 @@
 // 01 分数规划
 // 优先级 A*
+// 适用 恰选 k 项使分子和除以分母和最大，且每项分母为正。
+// 用法 分子和分母分别用 1-based 数组，solve(n,k,a,b) 返回近似最优比值。
 // 恰选 k 项最大化 sum(a)/sum(b)，所有 b>0，1<=k<=n。
 long double solve(int n,int k,const int a[],const int b[]) {
     long double l=INFINITY,r=-INFINITY,d[N];

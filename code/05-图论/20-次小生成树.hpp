@@ -1,5 +1,7 @@
 // 次小生成树
 // 优先级 A*
+// 适用 连通无向图求严格次小生成树，允许有多棵同权最小生成树。
+// 用法 填 e[1..m] 后 solve(n,m)，e 会被重排，图不连通或没有严格更重的树时返回 nullopt。
 // 严格次小生成树，边权不得取 LLONG_MIN，L 覆盖树深。
 struct Edge { int u,v; int w; bool vis; } e[M];
 constexpr int L=20;

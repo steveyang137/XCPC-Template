@@ -1,5 +1,7 @@
 // FHQ Treap
 // 优先级 S*
+// 适用 带重复的有序集合，需要插入、删一个、排名和第 k 小。
+// 用法 init 后用 add、erase、rank、kth。rank(x) 为严格小于 x 的个数加一，kth 从 1 开始。
 // 可重复集合。节点池按插入次数开空间，k 从 1 开始。
 class Treap {
     struct Node { int ls,rs,x,siz; uint32_t rnd; } t[N];

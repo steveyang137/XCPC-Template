@@ -1,5 +1,7 @@
 // 斜率优化 DP
 // 优先级 A*
+// 适用 平方差 DP 能化成直线最小值，查询坐标及插入斜率都单调。
+// 用法 填非降的 x[0..n]，solve(n,x,c) 以 dp[0]=0 开始并填 dp[1..n]。
 // x[0..n] 非降，dp[i]=min(dp[j]+(x[i]-x[j])^2+c)，j<i。
 using I=__int128_t;
 struct Line {

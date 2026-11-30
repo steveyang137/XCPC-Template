@@ -1,5 +1,7 @@
 // 分块
 // 优先级 A*
+// 适用 序列区间加、区间和，整块单独维护，边角可逐项处理。
+// 用法 全局 Block 对象 init(n,a) 后用 add(l,r,d) 和 query(l,r)，区间均闭合。
 // 区间加、区间和，均摊 O(sqrt(n))。
 class Block {
     int b;

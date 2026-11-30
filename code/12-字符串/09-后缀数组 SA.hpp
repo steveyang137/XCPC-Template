@@ -1,5 +1,7 @@
 // 后缀数组 SA
 // 优先级 S*
+// 适用 静态串要查后缀排名、相邻 LCP 或任意两个后缀的 LCP。
+// 用法 build(s) 后读 sa、rk、h。排名 l<r 的后缀 LCP 是 h[l+1..r] 的最小值。
 // 字符串 0-based，sa[rk]、rk[pos] 及原串位置均用 1-based。
 // h[i]=LCP(sa[i-1],sa[i])，h[1]=0。
 int sa[N],rk[N],h[N],x[N],y[N],cnt[N+257];

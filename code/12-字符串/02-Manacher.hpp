@@ -1,5 +1,7 @@
 // Manacher
 // 优先级 S*
+// 适用 静态串要计算各中心回文半径，或求最长回文子串。
+// 用法 manacher(s) 后奇中心长度为 2*odd[i]-1，偶中心长 2*even[i]，中心下标从 0 开始。
 // 0-based。odd[i] 含中心，even[i] 的中心位于 i-1 与 i 之间。
 int odd[N],even[N];
 

@@ -1,5 +1,7 @@
 // Dinic 最大流
 // 优先级 S*
+// 适用 有向容量网络求最大流，也可把最小割或二分图匹配建成这样的网络。
+// 用法 Dinic 对象 init(n)，add(u,v,cap) 加边，solve(s,t) 后可用 flow(id) 查指定正向边流量。
 // 反边编号 id^1，M 包含正反边。流量与总流须在 有符号 64 位 范围内。
 class Dinic {
     struct Edge { int to,nxt; int cap; } e[M];

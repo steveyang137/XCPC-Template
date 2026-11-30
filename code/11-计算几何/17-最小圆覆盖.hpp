@@ -1,5 +1,7 @@
 // 最小圆覆盖
 // 优先级 A
+// 适用 求覆盖给定平面点集的最小圆，允许重合或共线点。
+// 用法 solve(a) 返回 Circle，o 为圆心，r2 为半径平方，需要半径时开方。
 // 共用 P、cross、dot、dis2、eps。随机增量法，期望 O(n)。
 struct Circle { P o; long double r2; };
 

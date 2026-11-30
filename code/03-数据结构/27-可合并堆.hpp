@@ -1,5 +1,7 @@
 // 可合并堆
 // 优先级 A*
+// 适用 反复合并若干独立小根堆，并取出堆的最小值。
+// 用法 init 后用 add(x) 得单点堆。merge 和 pop 都要保存返回的新根，非空根可用 top 查询。
 // 小根左偏树。merge 后旧根归属同一堆，调用者只保留新根。
 class Heap {
     struct Node { int ls,rs,d,x; } t[N];

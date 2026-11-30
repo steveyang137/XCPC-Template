@@ -1,5 +1,7 @@
 // 有源汇上下界网络流
 // 优先级 B*
+// 适用 每条有向边都有流量上下界，要最大化非负的源到汇流量。
+// 用法 先引入 Dinic，init(n)，add(u,v,l,r) 保存边号。solve(s,t) 无解返回 nullopt，原边流量是 l+mf.flow(id)。
 // 使用 Dinic 模板。求可行的非负 s->t 流量中的最大值。
 // 原边流量=下界+mf.flow(id)。N、M 须包含辅助点与辅助边。
 Dinic mf;

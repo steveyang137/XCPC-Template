@@ -1,5 +1,7 @@
 // 凸包
 // 优先级 S
+// 适用 从无序点集中找最外层边界，供直径等算法预处理。
+// 用法 hull(a) 返回逆时针边界，去掉重复点及中间共线点，首点只出现一次。
 // 共用 P、cross。返回逆时针凸包，不保留边上的中间共线点。
 vector<P> hull(vector<P> a) {
     sort(a.begin(),a.end()),a.erase(unique(a.begin(),a.end()),a.end());

@@ -1,5 +1,7 @@
 // Splay
 // 优先级 B*
+// 适用 支持插入、删除和第 k 小的多重集合，操作后把访问点旋至根。
+// 用法 init 后调用 add(x)、erase(x)、kth(k)。erase 只删一个，kth 的 k 从 1 开始。
 // 可重复集合。节点池按不同值的累计插入次数预留空间。
 class Splay {
     struct Node { int ch[2],fa,x,tot,siz; } t[N];

@@ -1,5 +1,7 @@
 // 三维几何
 // 优先级 B
+// 适用 三维向量运算、四面体体积和点到平面距离。
+// 用法 用 P3 建点。volume(a,b,c,d) 求体积，dis(p,a,n) 的 a 在平面上且法向量 n 非零。
 struct P3 {
     long double x,y,z;
     P3 operator+(P3 b)const { return {x+b.x,y+b.y,z+b.z}; }

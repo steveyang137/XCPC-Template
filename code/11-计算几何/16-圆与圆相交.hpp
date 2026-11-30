@@ -1,5 +1,7 @@
 // 圆与圆相交
 // 优先级 S
+// 适用 求两个圆周的交点，包含内切、外切和圆重合。
+// 用法 intersect(a,r,b,s,ans) 写入交点并返回个数，无穷多交点返回 -1。
 // 共用 P、sgn。返回交点个数，-1 表示两圆重合且有无穷交点。
 int intersect(P a,long double r,P b,long double s,vector<P> &ans) {
     ans.clear();

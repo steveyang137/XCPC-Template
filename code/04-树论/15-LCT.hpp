@@ -1,5 +1,7 @@
 // LCT
 // 优先级 B*
+// 适用 图始终为森林，在线连边、删边以及查询路径异或。
+// 用法 init(n) 后 modify 设点权，用 link、cut 改边。query(x,y) 前确保 find(x)==find(y)。
 // 动态森林，支持连边、删边、单点赋值、路径异或。
 class LCT {
     struct Node { int ch[2],fa,v,sum; bool rev; } t[N];

@@ -1,5 +1,7 @@
 // 长链剖分
 // 优先级 B*
+// 适用 静态树上大量在线查询第 k 级祖先，需要常数查询。
+// 用法 填好 g，先 dfs1(root,0) 再 dfs2(root,root)。jump(u,k) 查祖先，越过根返回 0。
 // 长儿子按子树高度选。预处理 O(n log n)，在线第 k 级祖先 O(1)。
 constexpr int L=20;
 vector<int> g[N],up[N],dn[N];

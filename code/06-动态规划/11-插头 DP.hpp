@@ -1,5 +1,7 @@
 // 插头 DP
 // 优先级 B*
+// 适用 窄网格上统计经过所有可用格子的单个无向 Hamilton 回路，轮廓要维护连通关系。
+// 用法 棋盘用 vector<string>，'#' 标障碍，solve(g) 计数。尽量令较短的一维作列。
 // 无向网格 Hamilton 回路计数。'#' 为障碍，m<=30；答案须放入 有符号 64 位。
 int solve(const vector<string> &g) {
     using U=uint64_t;

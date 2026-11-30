@@ -1,5 +1,7 @@
 // 最小费用最大流
 // 优先级 S*
+// 适用 容量网络需要先最大化流量再最小化费用，或指定一个流量上限。
+// 用法 init(n) 后 add(u,v,cap,w)，solve(s,t,lim) 返回 {流量,费用}。初始残量网络不得有负环。
 // SPFA 最短增广路。初始残量网络不得有负环，费用乘积和须可表示。
 class MCMF {
     struct Edge { int to,nxt; int cap,w; } e[M];

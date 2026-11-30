@@ -1,5 +1,7 @@
 % 威佐夫博弈
 \noindent 优先级 S*。\par
+\noindent\textbf{适用}\quad 两堆取石，可从一堆取任意正数，或从两堆取相同正数，不能移动者输。\par
+\noindent\textbf{用法}\quad 排序后以两堆差为 $k$，检查小堆是否等于 $\lfloor k\varphi\rfloor$，相等为必败。\par
 每步可从一堆取任意正数，或从两堆取相同的正数。
 令 $\varphi=(1+\sqrt5)/2$，必败状态为
 $(\lfloor k\varphi\rfloor,\lfloor k\varphi\rfloor+k)$。

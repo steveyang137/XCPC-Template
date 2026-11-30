@@ -1,5 +1,7 @@
 // 后缀自动机 SAM
 // 优先级 A*
+// 适用 固定小写串，统计不同子串，或多次询问某子串出现次数。
+// 用法 SAM 对象 build(s) 后 count() 得子串种数，query(t) 得 t 的出现次数。
 // 小写拉丁字母。M 至少为 2*|s|+1，build 后可查询出现次数。
 class SAM {
     struct Node { int ch[26],fa,len; int cnt; } t[M];

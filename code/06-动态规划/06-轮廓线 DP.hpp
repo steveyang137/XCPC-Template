@@ -1,5 +1,7 @@
 // 轮廓线 DP
 // 优先级 B*
+// 适用 棋盘一维短，铺骨牌时只需记录轮廓上哪些格子已被占用。
+// 用法 用 0-based vector<string> 表示棋盘，'#' 是障碍。solve(g) 得完整覆盖的方案数。
 // 0-based 棋盘，'#' 为障碍。统计 1x2 骨牌覆盖方案，列数应小。
 int solve(const vector<string> &g) {
     if(g.empty()) return 1;

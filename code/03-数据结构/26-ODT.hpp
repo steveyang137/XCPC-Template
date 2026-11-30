@@ -1,5 +1,7 @@
 // ODT
 // 优先级 S*
+// 适用 区间赋值频繁且同值段通常较少的数据，构造数据下可能退化。
+// 用法 init(n,a)，modify(l,r,d) 赋值，add(l,r,d) 加值，query(l,r) 求闭区间和。
 // 随机数据常用；最坏单次 O(n log n)。区间加、赋值、求和。
 class ODT {
     struct Node {

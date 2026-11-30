@@ -1,5 +1,7 @@
 // 回文自动机 PAM
 // 优先级 A*
+// 适用 在线追加小写字符，记录不同回文串和最终出现次数。
+// 用法 PAM 对象 init 后逐字 add，返回最长回文后缀节点。加完只 solve 一次，再 query(u) 或 size()。
 // 小写拉丁字母。不同回文串对应节点 3..tot；M>|s|+2。
 class PAM {
     struct Node { int ch[26],fa,len; int cnt; } t[M];

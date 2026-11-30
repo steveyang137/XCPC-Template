@@ -1,5 +1,7 @@
 // BSGS
 // 优先级 A*
+// 适用 底数与正模数互质的离散对数问题，空间能容纳平方根级哈希表。
+// 用法 bsgs(a,b,m) 返回满足 a^x=b (mod m) 的最小非负 x，无解返回 -1。
 // gcd(a,m)=1，m>0。求最小 x>=0 使 a^x=b (mod m)，无解返回 -1。
 int inv(int a,int m) {
     int u=a,v=m,x=1,y=0;
