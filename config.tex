@@ -38,7 +38,9 @@
   \fancyhf{}%
   \fancyhead[L]{\footnotesize\NotebookSchool}%
   \fancyhead[R]{\footnotesize\NotebookTeam}%
+  \fancyfoot[L]{\footnotesize\ifdefempty{\NotebookCommit}{}{Git \texttt{\NotebookCommit}}}%
   \fancyfoot[C]{\footnotesize\thepage}%
+  \fancyfoot[R]{\footnotesize 构建 \texttt{\NotebookVersion}}%
   \renewcommand{\headrulewidth}{0.3pt}%
   \renewcommand{\footrulewidth}{0pt}%
 }

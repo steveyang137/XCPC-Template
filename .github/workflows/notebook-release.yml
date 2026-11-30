@@ -1,0 +1,60 @@
+name: Build and release Notebook
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notebook-release
+  cancel-in-progress: true
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk lmodern texlive-xetex texlive-lang-chinese \
+            texlive-latex-extra texlive-fonts-recommended zip
+
+      - name: Test and build
+        run: |
+          python3 -B -m unittest discover -s tests -q
+          make main.pdf
+          zip -qr build/tex-source.zip \
+            main.tex config.tex build/version.tex build/contents.tex build/snippets
+
+      - name: Publish latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "main advanced while this build was running."
+            exit 0
+          fi
+
+          tag="notebook-$GITHUB_SHA"
+          assets=(main.pdf main.tex build/tex-source.zip)
+          if draft=$(gh release view "$tag" --json isDraft --jq '.isDraft' 2>/dev/null); then
+            if [[ "$draft" == true ]]; then
+              gh release upload "$tag" "${assets[@]}" --clobber
+              gh release edit "$tag" --draft=false --latest
+            fi
+          else
+            gh release create "$tag" "${assets[@]}" --target "$GITHUB_SHA" --latest \
+              --title "Notebook ${GITHUB_SHA:0:12}" \
+              --notes "PDF and TeX sources built from commit $GITHUB_SHA."
+          fi

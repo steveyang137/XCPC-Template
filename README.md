@@ -101,9 +101,21 @@ LaTeX 通过 `build/snippets/` 中的 ASCII 路径读取源文件的原字节副
 Python 命令。从其他目录调用时，传入 `generate.py` 的完整路径，脚本会定位项目根目录。
 
 构建后用支持自动刷新的 PDF 阅读器打开 `build/ICPC-Notebook.pdf`。监听模式每半秒
-检查收录的源文件及 `main.tex`、`config.tex`，首次启动立即构建。修改、添加、移动和
-删除都会触发重建。发生编译错误后可以直接保存修复，监听会再次构建。用 Ctrl+C 退出。
+检查收录的源文件、`main.tex`、`config.tex` 和 Git 提交号，首次启动立即构建。
+修改、添加、移动和删除都会触发重建。发生编译错误后可以直接保存修复，监听会再次构建。
+用 Ctrl+C 退出。
 说明文件若引用了扫描范围外的资源，单独修改这些资源后可手动运行构建。
+
+`make main.pdf` 会额外更新项目根目录的 `main.pdf`。每页页脚的构建 ID 是排版源文件、
+生成脚本和收录片段文件名及内容的 SHA-256 前 12 位。有 Git 时页脚也显示短提交号，
+因此可以区分同一提交上的不同本地改动。两个编号都会写入 `build/version.tex`。
+用编辑器直接编译 `main.tex` 时，先运行 `make generate` 或 `python generate.py`
+刷新索引和编号。
+
+推送到 `main` 后，GitHub Actions 自动构建并发布
+[最新 Notebook](https://github.com/steveyang137/XCPC-Template/releases/latest)。
+每个 Release 附 `main.pdf`、`main.tex` 和 `tex-source.zip`。源包包含配置、生成的索引、
+编译编号和被引用的代码片段。解压后在包的根目录运行 `latexmk -xelatex main.tex` 即可重排。
 
 ## 调整排版
 

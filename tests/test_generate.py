@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import generate
 
@@ -135,6 +136,39 @@ class GenerateTests(unittest.TestCase):
         self.assertEqual(index.stat().st_mtime_ns, stamp)
         shutil.rmtree(index.parent)
         self.assertEqual(generate.generate(self.root).read_bytes(), first)
+
+    def test_build_id_tracks_source_bytes_and_layout_without_git(self):
+        source = self.source("01-片段.hpp", b"first")
+        config = self.root / "config.tex"
+        config.write_bytes(b"layout")
+        path = self.root / "build/version.tex"
+        with patch.object(generate, "git_commit", return_value=""):
+            index = self.index()
+            first = path.read_bytes()
+            self.assertRegex(first, rb"\\NotebookVersion\}\{[0-9a-f]{12}\}")
+            self.assertIn(rb"\NotebookCommit}{}", first)
+            self.index()
+            self.assertEqual(path.read_bytes(), first)
+            source.write_bytes(b"other")
+            self.assertEqual(self.index(), index)
+            second = path.read_bytes()
+            self.assertNotEqual(second, first)
+            config.write_bytes(b"layout update")
+            self.index()
+            self.assertNotEqual(path.read_bytes(), second)
+
+    def test_git_commit_is_recorded_without_changing_the_build_id(self):
+        self.source("source.hpp", b"example")
+        path = self.root / "build/version.tex"
+        with patch.object(generate, "git_commit", return_value="0123456789ab"):
+            self.index()
+        first = path.read_text(encoding="ascii").splitlines()
+        with patch.object(generate, "git_commit", return_value="abcdef012345"):
+            self.index()
+        second = path.read_text(encoding="ascii").splitlines()
+        self.assertEqual(first[1], second[1])
+        self.assertIn(r"\NotebookCommit}{0123456789ab}", first[2])
+        self.assertIn(r"\NotebookCommit}{abcdef012345}", second[2])
 
     def test_added_moved_deleted_and_edited_sources_are_reflected(self):
         original = self.source("A/old.cpp", b"first")

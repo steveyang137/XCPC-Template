@@ -5,6 +5,8 @@
 \usepackage{xcolor,listings,fvextra,etoolbox}
 \usepackage[unicode,hidelinks]{hyperref}
 \input{config.tex}
+\InputIfFileExists{build/version.tex}{}{%
+  \PackageError{notebook}{Missing build/version.tex}{Run make generate or python generate.py.}}
 
 \NotebookFonts
 \geometry{paper=\NotebookPaper,includeheadfoot,headheight=12pt,headsep=4pt,
@@ -14,7 +16,7 @@
 \pagestyle{fancy}
 \NotebookPageStyle
 \hypersetup{pdftitle={\NotebookTitle},pdfauthor={\NotebookSchool},
-  bookmarksdepth=\NotebookTocDepth}
+  pdfsubject={Notebook build \NotebookVersion},bookmarksdepth=\NotebookTocDepth}
 \setcounter{tocdepth}{\NotebookTocDepth}
 \setcounter{secnumdepth}{3}
 \setlist{nosep}
