@@ -3,8 +3,8 @@
 // 最大非空子段和。查询时按左右顺序合并，空区间的 ans 为 LLONG_MIN。
 class SegTree {
     struct Node {
-        long long sum,pre,suf,ans;
-        Node(long long x=0):sum(x),pre(x),suf(x),ans(x) {}
+        int sum,pre,suf,ans;
+        Node(int x=0):sum(x),pre(x),suf(x),ans(x) {}
     } tr[N<<2];
     int n;
 

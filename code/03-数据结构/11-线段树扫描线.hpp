@@ -1,18 +1,18 @@
 // 线段树扫描线
 // 优先级 A
-// 矩形并面积，传入 {x1,y1,x2,y2}。N 大于不同 y 坐标数；坐标差与面积须能放入 long long。
+// 矩形并面积，传入 {x1,y1,x2,y2}。N 大于不同 y 坐标数；坐标差与面积须能放入 有符号 64 位。
 class SegTree {
-    struct Edge { long long x,y1,y2; int op; };
+    struct Edge { int x,y1,y2; int op; };
     struct Node {
         int cnt;
-        long long len;
+        int len;
     } tr[N<<2];
 
 #define mid (((pr-pl)>>1)+pl)
 #define ls (p<<1)
 #define rs (p<<1|1)
 
-    vector<long long> ys;
+    vector<int> ys;
 
     void pushup(int p,int pl,int pr) {
         tr[p].len=tr[p].cnt?ys[pr+1]-ys[pl]:pl==pr?0:tr[ls].len+tr[rs].len;
@@ -28,7 +28,7 @@ class SegTree {
     }
 
     public:
-    long long solve(const vector<array<long long,4> > &a) {
+    int solve(const vector<array<int,4> > &a) {
         vector<Edge> e;
         ys.clear();
         for(auto [x1,y1,x2,y2]:a) {
@@ -42,7 +42,7 @@ class SegTree {
         ys.erase(unique(ys.begin(),ys.end()),ys.end());
         int m=ys.size()-1;
         fill(tr,tr+(m<<2),Node{});
-        long long ans=0,pre=e[0].x;
+        int ans=0,pre=e[0].x;
         for(auto [x,y1,y2,op]:e) {
             ans+=tr[1].len*(x-pre),pre=x;
             int l=lower_bound(ys.begin(),ys.end(),y1)-ys.begin();

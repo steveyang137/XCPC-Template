@@ -4,8 +4,8 @@
 class Centroid {
     static constexpr int L=20;
     vector<array<int,2> > g[N];
-    multiset<long long> s[N];
-    long long dis[N][L];
+    multiset<int> s[N];
+    int dis[N][L];
     int siz[N],fa[N],dep[N];
     bool vis[N],on[N];
 
@@ -20,7 +20,7 @@ class Centroid {
         return p;
     }
 
-    void get(int p,int fat,int d,long long w) {
+    void get(int p,int fat,int d,int w) {
         dis[p][d]=w;
         for(auto [to,x]:g[p]) if(to!=fat&&!vis[to]) get(to,p,d,w+x);
     }
@@ -50,8 +50,8 @@ public:
         }
     }
 
-    long long query(int u) {
-        long long ans=LLONG_MAX;
+    int query(int u) {
+        int ans=LLONG_MAX;
         for(int x=u;x;x=fa[x])
             if(!s[x].empty()) ans=min(ans,*s[x].begin()+dis[u][dep[x]]);
         return ans==LLONG_MAX?-1:ans;

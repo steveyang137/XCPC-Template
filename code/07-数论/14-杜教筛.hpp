@@ -1,10 +1,10 @@
 // 杜教筛
 // 优先级 B*
-// 求 phi、mu 的前缀和。N 为预筛容量，查询值与答案须在 long long 范围。
+// 求 phi、mu 的前缀和。N 为预筛容量，查询值与答案须在 有符号 64 位 范围。
 class Sieve {
     int p[N],lp[N],m,cnt;
-    long long a[N],b[N];
-    unordered_map<long long,pair<long long,long long> > mp;
+    int a[N],b[N];
+    unordered_map<int,pair<int,int> > mp;
 
 public:
     void init(int n) {
@@ -22,12 +22,12 @@ public:
         for(int i=1;i<=m;i++) a[i]+=a[i-1],b[i]+=b[i-1];
     }
 
-    pair<long long,long long> query(long long n) {
+    pair<int,int> query(int n) {
         if(n<=m) return {a[n],b[n]};
         if(auto it=mp.find(n);it!=mp.end()) return it->second;
         __int128 x=(__int128)n*((__int128)n+1)/2,y=1;
-        for(long long l=2,r;l<=n;l=r+1) {
-            long long q=n/l;
+        for(int l=2,r;l<=n;l=r+1) {
+            int q=n/l;
             r=n/q;
             auto [u,v]=query(q);
             x-=(__int128)(r-l+1)*u,y-=(__int128)(r-l+1)*v;

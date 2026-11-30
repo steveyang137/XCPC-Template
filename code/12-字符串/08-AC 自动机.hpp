@@ -5,7 +5,7 @@ class AC {
     int trie[M][26],fail[M],ord[M],tot;
 
     public:
-    long long cnt[M];
+    int cnt[M];
 
     void init() {
         tot=fail[0]=0;

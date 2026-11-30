@@ -4,7 +4,7 @@
 class ODT {
     struct Node {
         int l,r;
-        mutable long long v;
+        mutable int v;
         bool operator<(const Node &o)const { return l<o.l; }
     };
     set<Node> s;
@@ -25,19 +25,19 @@ public:
         for(int i=1;i<=n;i++) s.insert({i,i,a[i]});
     }
 
-    void modify(int l,int r,long long d) {
+    void modify(int l,int r,int d) {
         auto y=split(r+1),x=split(l);
         s.erase(x,y),s.insert({l,r,d});
     }
 
-    void add(int l,int r,long long d) {
+    void add(int l,int r,int d) {
         auto y=split(r+1),x=split(l);
         for(;x!=y;x++) x->v+=d;
     }
 
-    long long query(int l,int r) {
+    int query(int l,int r) {
         auto y=split(r+1),x=split(l);
-        long long ans=0;
+        int ans=0;
         for(;x!=y;x++) ans+=(x->r-x->l+1)*x->v;
         return ans;
     }

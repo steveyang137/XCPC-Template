@@ -1,8 +1,8 @@
 // Dinic 最大流
 // 优先级 S*
-// 反边编号 id^1，M 包含正反边。流量与总流须在 long long 范围内。
+// 反边编号 id^1，M 包含正反边。流量与总流须在 有符号 64 位 范围内。
 class Dinic {
-    struct Edge { int to,nxt; long long cap; } e[M];
+    struct Edge { int to,nxt; int cap; } e[M];
     int head[N],dep[N],cur[N],n,cnt;
 
     bool bfs(int s,int t) {
@@ -20,13 +20,13 @@ class Dinic {
         return dep[t];
     }
 
-    long long dfs(int p,int t,long long lim) {
+    int dfs(int p,int t,int lim) {
         if(p==t) return lim;
-        long long ans=0;
+        int ans=0;
         for(int &i=cur[p];i;i=e[i].nxt) {
             auto &[to,nxt,cap]=e[i];
             if(!cap||dep[to]!=dep[p]+1) continue;
-            long long f=dfs(to,t,min(cap,lim-ans));
+            int f=dfs(to,t,min(cap,lim-ans));
             cap-=f,e[i^1].cap+=f,ans+=f;
             if(ans==lim) break;
         }
@@ -36,18 +36,18 @@ class Dinic {
 public:
     void init(int m) { n=m,cnt=1,fill(head+1,head+n+1,0); }
 
-    int add(int p,int to,long long w) {
+    int add(int p,int to,int w) {
         e[++cnt]={to,head[p],w},head[p]=cnt;
         e[++cnt]={p,head[to],0},head[to]=cnt;
         return cnt^1;
     }
 
-    long long flow(int id) { return e[id^1].cap; }
+    int flow(int id) { return e[id^1].cap; }
     void disable(int id) { e[id].cap=e[id^1].cap=0; }
 
-    long long solve(int s,int t,long long lim=LLONG_MAX) {
+    int solve(int s,int t,int lim=LLONG_MAX) {
         if(s==t) return 0;
-        long long ans=0;
+        int ans=0;
         while(ans<lim&&bfs(s,t)) {
             copy(head+1,head+n+1,cur+1);
             ans+=dfs(s,t,lim-ans);

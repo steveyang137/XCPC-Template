@@ -1,8 +1,8 @@
 // SPFA 判负环
 // 优先级 S
 // 全图判负环，相当于加一个到所有点的零边超级源。
-vector<array<long long,2> > g[N];
-long long dis[N];
+vector<array<int,2> > g[N];
+int dis[N];
 int cnt[N];
 bool ins[N];
 

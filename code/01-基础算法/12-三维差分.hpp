@@ -1,7 +1,7 @@
 // 三维差分
 // 优先级 B
 // N、M、K 各留一格给右端点之后。
-long long d[N][M][K];
+int d[N][M][K];
 
 void init(int n,int m,int k) {
     for(int i=0;i<=n+1;i++)
@@ -9,7 +9,7 @@ void init(int n,int m,int k) {
             fill(d[i][j],d[i][j]+k+2,0);
 }
 
-void add(int x,int y,int z,int u,int v,int w,long long a) {
+void add(int x,int y,int z,int u,int v,int w,int a) {
     for(int i=0;i<8;i++)
         d[i&1?u+1:x][i&2?v+1:y][i&4?w+1:z]+=__builtin_parity(i)?-a:a;
 }

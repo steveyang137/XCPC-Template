@@ -1,15 +1,15 @@
 // NTT
 // 优先级 S*
 // 模 998244353，生成元 3，卷积补齐长度至多 2^23。
-constexpr long long MODP=998244353;
+constexpr int MODP=998244353;
 
-long long qpow(long long a,int b) {
-    long long ans=1;
+int qpow(int a,int b) {
+    int ans=1;
     for(;b;b>>=1,a=a*a%MODP) if(b&1) ans=ans*a%MODP;
     return ans;
 }
 
-void ntt(vector<long long> &a,bool inv) {
+void ntt(vector<int> &a,bool inv) {
     int n=a.size();
     for(int i=1,j=0;i<n;i++) {
         int k=n/2;
@@ -18,22 +18,22 @@ void ntt(vector<long long> &a,bool inv) {
         if(i<j) swap(a[i],a[j]);
     }
     for(int l=1;l<n;l*=2) {
-        long long wn=qpow(inv?qpow(3,MODP-2):3,(MODP-1)/(l*2));
+        int wn=qpow(inv?qpow(3,MODP-2):3,(MODP-1)/(l*2));
         for(int i=0;i<n;i+=l*2) {
-            long long w=1;
+            int w=1;
             for(int j=0;j<l;j++,w=w*wn%MODP) {
-                long long x=a[i+j],y=a[i+j+l]*w%MODP;
+                int x=a[i+j],y=a[i+j+l]*w%MODP;
                 a[i+j]=(x+y)%MODP,a[i+j+l]=(x-y+MODP)%MODP;
             }
         }
     }
     if(inv) {
-        long long k=qpow(n,MODP-2);
+        int k=qpow(n,MODP-2);
         for(auto &v:a) v=v*k%MODP;
     }
 }
 
-vector<long long> solve(vector<long long> a,vector<long long> b) {
+vector<int> solve(vector<int> a,vector<int> b) {
     if(a.empty()||b.empty()) return {};
     if(a.size()+b.size()-1>1ULL<<23) throw length_error("NTT");
     int m=a.size()+b.size()-1,n=1;

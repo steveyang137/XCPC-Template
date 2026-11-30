@@ -2,8 +2,8 @@
 // 优先级 S
 // 子串询问以 1 为起点，build 接收 0-based string。
 class Hash {
-    static constexpr long long MODP=1000000007,MODQ=1000000009,b=911382323;
-    long long h[N],g[N],x[N],y[N];
+    static constexpr int MODP=1000000007,MODQ=1000000009,b=911382323;
+    int h[N],g[N],x[N],y[N];
 
 public:
     void build(const string &s) {
@@ -15,7 +15,7 @@ public:
         }
     }
 
-    pair<long long,long long> query(int l,int r) {
+    pair<int,int> query(int l,int r) {
         int d=r-l+1;
         return {(h[r]-h[l-1]*x[d]%MODP+MODP)%MODP,(g[r]-g[l-1]*y[d]%MODQ+MODQ)%MODQ};
     }

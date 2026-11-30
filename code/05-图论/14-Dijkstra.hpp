@@ -1,12 +1,12 @@
 // Dijkstra
 // 优先级 S
 // 非负边权，有限距离须小于 INF；g[p] 的元素为 {to,w}。
-vector<array<long long,2> > g[N];
-long long dis[N];
+vector<array<int,2> > g[N];
+int dis[N];
 
 void dij(int n,int s) {
     fill(dis+1,dis+n+1,INF);
-    priority_queue<array<long long,2>,vector<array<long long,2> >,greater<array<long long,2> > > pq;
+    priority_queue<array<int,2>,vector<array<int,2> >,greater<array<int,2> > > pq;
     dis[s]=0,pq.push({0,s});
     while(!pq.empty()) {
         auto [d,p]=pq.top();

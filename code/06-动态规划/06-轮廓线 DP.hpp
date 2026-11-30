@@ -1,10 +1,10 @@
 // 轮廓线 DP
 // 优先级 B*
 // 0-based 棋盘，'#' 为障碍。统计 1x2 骨牌覆盖方案，列数应小。
-long long solve(const vector<string> &g) {
+int solve(const vector<string> &g) {
     if(g.empty()) return 1;
     int n=g.size(),m=g[0].size(),s=1LL<<m;
-    vector<long long> dp(s),nd(s);
+    vector<int> dp(s),nd(s);
     dp[0]=1;
     for(int i=0;i<n;i++) for(int j=0;j<m;j++) {
         fill(nd.begin(),nd.end(),0);

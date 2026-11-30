@@ -25,7 +25,7 @@ void fft(vector<C> &a,bool inv) {
     if(inv) for(C &x:a) x/=n;
 }
 
-vector<long long> solve(const vector<long long> &a,const vector<long long> &b) {
+vector<int> solve(const vector<int> &a,const vector<int> &b) {
     if(a.empty()||b.empty()) return {};
     int m=a.size()+b.size()-1,n=1;
     while(n<m) n*=2;
@@ -34,7 +34,7 @@ vector<long long> solve(const vector<long long> &a,const vector<long long> &b) {
     fft(x,0),fft(y,0);
     for(int i=0;i<n;i++) x[i]*=y[i];
     fft(x,1);
-    vector<long long> ans(m);
+    vector<int> ans(m);
     for(int i=0;i<m;i++) ans[i]=llroundl(x[i].real());
     return ans;
 }

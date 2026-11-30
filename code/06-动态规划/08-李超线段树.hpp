@@ -4,8 +4,8 @@
 class SegTree {
     using I=__int128_t;
     struct Line {
-        long long k,b;
-        I get(long long x)const { return I(k)*x+b; }
+        int k,b;
+        I get(int x)const { return I(k)*x+b; }
     };
     struct Node {
         Line a;
@@ -16,7 +16,7 @@ class SegTree {
 #define ls (p<<1)
 #define rs (p<<1|1)
 
-    long long x[N];
+    int x[N];
     int n;
 
     void modify(int p,int pl,int pr,Line a) {
@@ -29,12 +29,12 @@ class SegTree {
     }
 
     public:
-    void init(int m,const long long a[]) {
+    void init(int m,const int a[]) {
         n=m,copy(a+1,a+n+1,x+1);
         fill(tr,tr+(n<<2),Node{});
     }
 
-    void add(long long k,long long b) { modify(1,1,n,{k,b}); }
+    void add(int k,int b) { modify(1,1,n,{k,b}); }
 
     I query(int i) {
         I ans=I(1)<<126;

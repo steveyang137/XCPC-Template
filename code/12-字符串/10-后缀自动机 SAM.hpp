@@ -2,7 +2,7 @@
 // 优先级 A*
 // 小写拉丁字母。M 至少为 2*|s|+1，build 后可查询出现次数。
 class SAM {
-    struct Node { int ch[26],fa,len; long long cnt; } t[M];
+    struct Node { int ch[26],fa,len; int cnt; } t[M];
     int tot,las;
 
     void add(int c) {
@@ -32,15 +32,15 @@ public:
         }
     }
 
-    long long query(const string &s) {
+    int query(const string &s) {
         if(s.empty()) return t[1].cnt+1;
         int u=1;
         for(char c:s) if(!(u=t[u].ch[c-'a'])) return 0;
         return t[u].cnt;
     }
 
-    long long count() {
-        long long ans=0;
+    int count() {
+        int ans=0;
         for(int u=2;u<=tot;u++) ans+=t[u].len-t[t[u].fa].len;
         return ans;
     }

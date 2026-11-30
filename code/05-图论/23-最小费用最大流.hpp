@@ -2,9 +2,9 @@
 // 优先级 S*
 // SPFA 最短增广路。初始残量网络不得有负环，费用乘积和须可表示。
 class MCMF {
-    struct Edge { int to,nxt; long long cap,w; } e[M];
+    struct Edge { int to,nxt; int cap,w; } e[M];
     int head[N],pre[N],n,cnt;
-    long long dis[N];
+    int dis[N];
     bool ins[N];
 
     bool spfa(int s,int t) {
@@ -27,16 +27,16 @@ class MCMF {
 public:
     void init(int m) { n=m,cnt=1,fill(head+1,head+n+1,0); }
 
-    void add(int p,int to,long long cap,long long w) {
+    void add(int p,int to,int cap,int w) {
         e[++cnt]={to,head[p],cap,w},head[p]=cnt;
         e[++cnt]={p,head[to],0,-w},head[to]=cnt;
     }
 
-    pair<long long,long long> solve(int s,int t,long long lim=LLONG_MAX) {
+    pair<int,int> solve(int s,int t,int lim=LLONG_MAX) {
         if(s==t) return {0,0};
-        long long flow=0,cost=0;
+        int flow=0,cost=0;
         while(flow<lim&&spfa(s,t)) {
-            long long f=lim-flow;
+            int f=lim-flow;
             for(int to=t;to!=s;to=e[pre[to]^1].to) f=min(f,e[pre[to]].cap);
             for(int to=t;to!=s;to=e[pre[to]^1].to) e[pre[to]].cap-=f,e[pre[to]^1].cap+=f;
             flow+=f,cost+=f*dis[t];

@@ -3,9 +3,9 @@
 // ans[u] 为 u 到其余点的距离和。
 vector<array<int,2> > g[N];
 int siz[N];
-long long ans[N];
+int ans[N];
 
-void dfs1(int p,int fat,long long dep) {
+void dfs1(int p,int fat,int dep) {
     siz[p]=1;
     for(auto [to,w]:g[p]) if(to!=fat) {
         dfs1(to,p,dep+w),siz[p]+=siz[to],ans[1]+=dep+w;

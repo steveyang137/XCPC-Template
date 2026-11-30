@@ -2,7 +2,7 @@
 // 优先级 S
 class SegTree {
     struct Node {
-        long long sum,tag,val;
+        int sum,tag,val;
         bool vis;
     } tr[N<<2];
     int n;
@@ -12,9 +12,9 @@ class SegTree {
 #define rs (p<<1|1)
 
     // 赋值清空旧加法，之后的加法直接累入赋值标记。
-    void cover(int p,int len,long long d) { tr[p]={len*d,0,d,1}; }
+    void cover(int p,int len,int d) { tr[p]={len*d,0,d,1}; }
 
-    void inc(int p,int len,long long d) {
+    void inc(int p,int len,int d) {
         auto &u=tr[p];
         u.sum+=len*d;
         if(u.vis) u.val+=d;
@@ -35,7 +35,7 @@ class SegTree {
 
     void pushup(int p) { tr[p].sum=tr[ls].sum+tr[rs].sum; }
 
-    void modify(int p,int pl,int pr,int l,int r,long long d,bool cov) {
+    void modify(int p,int pl,int pr,int l,int r,int d,bool cov) {
         if(l<=pl&&pr<=r) {
             if(cov) cover(p,pr-pl+1,d);
             else inc(p,pr-pl+1,d);
@@ -54,10 +54,10 @@ class SegTree {
         pushup(p);
     }
 
-    long long query(int p,int pl,int pr,int l,int r) {
+    int query(int p,int pl,int pr,int l,int r) {
         if(l<=pl&&pr<=r) return tr[p].sum;
         pushdown(p,pl,pr);
-        long long res=0;
+        int res=0;
         if(l<=mid) res+=query(ls,pl,mid,l,r);
         if(mid+1<=r) res+=query(rs,mid+1,pr,l,r);
         return res;
@@ -69,15 +69,15 @@ class SegTree {
         if(n) build(1,1,n,a);
     }
 
-    void add(int l,int r,long long d) {
+    void add(int l,int r,int d) {
         if(n&&l<=r) modify(1,1,n,l,r,d,0);
     }
 
-    void modify(int l,int r,long long d) {
+    void modify(int l,int r,int d) {
         if(n&&l<=r) modify(1,1,n,l,r,d,1);
     }
 
-    long long query(int l,int r) {
+    int query(int l,int r) {
         return n&&l<=r?query(1,1,n,l,r):0;
     }
 } sgt;

@@ -3,7 +3,7 @@
 // d[u]=val[u]-val[fa[u]]；merge 约束 val[u]-val[v]=w。
 class DSU {
     int fa[N],siz[N];
-    long long d[N];
+    int d[N];
 public:
     void init(int n) {
         for(int i=1;i<=n;i++) fa[i]=i,siz[i]=1,d[i]=0;
@@ -16,7 +16,7 @@ public:
         return fa[u];
     }
 
-    bool merge(int u,int v,long long w) {
+    bool merge(int u,int v,int w) {
         int x=find(u),y=find(v);
         w+=d[v]-d[u];
         if(x==y) return w==0;
@@ -25,7 +25,7 @@ public:
         return 1;
     }
 
-    bool query(int u,int v,long long &w) {
+    bool query(int u,int v,int &w) {
         if(find(u)!=find(v)) return 0;
         w=d[u]-d[v];
         return 1;

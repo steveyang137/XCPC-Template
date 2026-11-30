@@ -6,7 +6,7 @@ struct U { int x,v; };
 int cnt[N],ans[M];
 
 void solve(int n,int m,int a[],Q q[],U u[]) {
-    int b=max(1LL,(long long)pow(n,2.0/3));
+    int b=max(1LL,(int)pow(n,2.0/3));
     sort(q+1,q+m+1,[&](Q x,Q y) {
         int a=(x.l-1)/b,c=(y.l-1)/b;
         if(a!=c) return a<c;

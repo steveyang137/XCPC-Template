@@ -2,7 +2,7 @@
 // 优先级 S
 // 无符号 64 位多重集合，0 为永久空节点。M 预留根和每次插入最多 64 个孩子。
 class BinTrie {
-    using U=unsigned long long;
+    using U=uint64_t;
     struct Node {
         int sum;
         array<int,2> son;

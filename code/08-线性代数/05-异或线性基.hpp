@@ -2,7 +2,7 @@
 // 优先级 S
 // 用无符号数比较，包含最高位。插入和最大值查询各 O(64)。
 class Basis {
-    using U=unsigned long long;
+    using U=uint64_t;
     U a[64];
 
 public:

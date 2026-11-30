@@ -3,9 +3,9 @@
 // 恰选 k 项的最小代价。原代价关于选取数须离散凸。
 // f(x) 返回 {原代价+x*选取数,选取数} 的最优值，同价取较大数量。
 template<class F>
-long long solve(int k,long long l,long long r,F f) {
+int solve(int k,int l,int r,F f) {
     while(l<r) {
-        long long mid=(__int128)r-((__int128)r-l)/2;
+        int mid=(__int128)r-((__int128)r-l)/2;
         if(f(mid).second>=k) l=mid;
         else r=mid-1;
     }

@@ -1,9 +1,9 @@
 // 树上差分
 // 优先级 S
 // 外部准备 g、fa、lca；用 HLD 时可引用 hld.g、hld.fa。点差分与边差分分开维护。
-long long dp[N],de[N];
+int dp[N],de[N];
 
-void add(int u,int v,long long x) {
+void add(int u,int v,int x) {
     int w=lca(u,v);
     dp[u]+=x,dp[v]+=x,dp[w]-=x,dp[fa[w]]-=x;
     de[u]+=x,de[v]+=x,de[w]-=2*x;

@@ -7,9 +7,9 @@ struct Line {
     I get(I x) { return k*x+b; }
 } q[N];
 
-long long dp[N];
+int dp[N];
 
-void solve(int n,const long long x[],long long c) {
+void solve(int n,const int x[],int c) {
     int l=0,r=0;
     auto add=[&](int i) {
         Line t={-2*I(x[i]),I(x[i])*x[i]+dp[i]};

@@ -3,7 +3,7 @@
 // 区间加、区间历史最大值。标记包含最终偏移和最大前缀偏移。
 class SegTree {
     struct Node {
-        long long mx,his,tag,pre;
+        int mx,his,tag,pre;
     } tr[N<<2];
     int n;
 
@@ -11,7 +11,7 @@ class SegTree {
 #define ls (p<<1)
 #define rs (p<<1|1)
 
-    void add(int p,long long v,long long w) {
+    void add(int p,int v,int w) {
         auto &u=tr[p];
         u.his=max(u.his,u.mx+w),u.mx+=v;
         u.pre=max(u.pre,u.tag+w),u.tag+=v;
@@ -34,7 +34,7 @@ class SegTree {
         build(ls,pl,mid,a),build(rs,mid+1,pr,a),pushup(p);
     }
 
-    void modify(int p,int pl,int pr,int l,int r,long long d) {
+    void modify(int p,int pl,int pr,int l,int r,int d) {
         if(l<=pl&&pr<=r) { add(p,d,max(0LL,d)); return; }
         pushdown(p);
         if(l<=mid) modify(ls,pl,mid,l,r,d);
@@ -42,10 +42,10 @@ class SegTree {
         pushup(p);
     }
 
-    long long query(int p,int pl,int pr,int l,int r) {
+    int query(int p,int pl,int pr,int l,int r) {
         if(l<=pl&&pr<=r) return tr[p].his;
         pushdown(p);
-        long long res=LLONG_MIN;
+        int res=LLONG_MIN;
         if(l<=mid) res=max(res,query(ls,pl,mid,l,r));
         if(mid+1<=r) res=max(res,query(rs,mid+1,pr,l,r));
         return res;
@@ -57,11 +57,11 @@ class SegTree {
         if(n) build(1,1,n,a);
     }
 
-    void modify(int l,int r,long long d) {
+    void modify(int l,int r,int d) {
         if(n&&l<=r) modify(1,1,n,l,r,d);
     }
 
-    long long query(int l,int r) {
+    int query(int l,int r) {
         return n&&l<=r?query(1,1,n,l,r):LLONG_MIN;
     }
 } sgt;

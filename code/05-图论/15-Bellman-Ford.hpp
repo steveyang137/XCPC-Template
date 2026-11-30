@@ -1,8 +1,8 @@
 // Bellman-Ford
 // 优先级 B
 // 返回是否不存在从 s 可达的负环。保证松弛的和不溢出。
-array<long long,3> e[M];
-long long dis[N];
+array<int,3> e[M];
+int dis[N];
 
 bool solve(int n,int m,int s) {
     fill(dis+1,dis+n+1,INF);

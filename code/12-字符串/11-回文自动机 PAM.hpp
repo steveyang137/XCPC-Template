@@ -2,7 +2,7 @@
 // 优先级 A*
 // 小写拉丁字母。不同回文串对应节点 3..tot；M>|s|+2。
 class PAM {
-    struct Node { int ch[26],fa,len; long long cnt; } t[M];
+    struct Node { int ch[26],fa,len; int cnt; } t[M];
     int a[N],n,tot,las;
 
     int find(int u) {
@@ -35,5 +35,5 @@ public:
     }
 
     int size() { return tot-2; }
-    long long query(int u) { return t[u].cnt; } // 全部 add 后调用一次 solve
+    int query(int u) { return t[u].cnt; } // 全部 add 后调用一次 solve
 };

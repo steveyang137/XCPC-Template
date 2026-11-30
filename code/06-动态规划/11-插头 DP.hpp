@@ -1,15 +1,15 @@
 // 插头 DP
 // 优先级 B*
-// 无向网格 Hamilton 回路计数。'#' 为障碍，m<=30；答案须放入 long long。
-long long solve(const vector<string> &g) {
-    using U=unsigned long long;
+// 无向网格 Hamilton 回路计数。'#' 为障碍，m<=30；答案须放入 有符号 64 位。
+int solve(const vector<string> &g) {
+    using U=uint64_t;
     if(g.empty()) return 0;
     int n=g.size(),m=g[0].size(),last=-1;
     for(int i=0;i<n;i++)
         for(int j=0;j<m;j++) if(g[i][j]!='#') last=i*m+j;
-    unordered_map<U,long long> dp,nd;
+    unordered_map<U,int> dp,nd;
     dp[0]=1;
-    long long ans=0;
+    int ans=0;
     for(int i=0;i<n;i++) {
         for(int j=0;j<m;j++) {
             nd.clear();

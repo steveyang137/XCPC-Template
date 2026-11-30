@@ -1,9 +1,9 @@
 // Kruskal 重构树
 // 优先级 S
 // 升序建森林，连通两点在重构树上的 LCA 权值是最小瓶颈。
-array<long long,3> e[M];
+array<int,3> e[M];
 int fa[N<<1],ch[N<<1][2],tot;
-long long val[N<<1];
+int val[N<<1];
 
 int find(int u) { return fa[u]==u?u:fa[u]=find(fa[u]); }
 

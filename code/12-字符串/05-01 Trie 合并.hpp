@@ -2,7 +2,7 @@
 // 优先级 A
 // 无符号 64 位。两棵 Trie 不共享节点，merge 后只保留返回根。
 class BinTrie {
-    using U=unsigned long long;
+    using U=uint64_t;
     struct Node {
         int sum;
         array<int,2> son;

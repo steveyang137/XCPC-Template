@@ -3,8 +3,8 @@
 ## 取用板子
 
 1. 在 `code/` 找到对应算法，先读文件开头的用途、下标和容量约定。
-2. 完整程序统一放 `#include<bits/stdc++.h>` 和 `using namespace std;`。需要
-   `#define int long long` 时放在头文件之后，并使用 `signed main()`。
+2. 完整程序统一放 `#include<bits/stdc++.h>` 和 `using namespace std;`。板子的普通有符号
+   整数用 `int`，默认在头文件之后、板子之前写 `#define int long long`，入口用 `signed main()`。
    使用 PBDS 时在这里加入对应的 GNU 头文件。用到 `__int128` 的片段需要编译器支持该扩展。
 3. 在板子之前声明它需要的 `N`、`M`、`INF` 或 `MODP`。数组容量包含哨兵及边界。
    多个片段各有自己的命名约定，放入同一题时按实际冲突调整。

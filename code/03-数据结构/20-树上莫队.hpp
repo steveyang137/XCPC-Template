@@ -19,7 +19,7 @@ Q make_query(int u,int v,int w,int id) {
 }
 
 void solve(int m,const int a[],Q q[]) {
-    int b=max(1LL,(long long)sqrt(tot));
+    int b=max(1LL,(int)sqrt(tot));
     sort(q+1,q+m+1,[&](Q x,Q y) {
         int u=(x.l-1)/b,v=(y.l-1)/b;
         if(u!=v) return u<v;

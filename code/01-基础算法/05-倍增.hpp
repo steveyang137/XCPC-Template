@@ -11,7 +11,7 @@ void init(int n,const int f[]) {
             up[i][j]=up[up[i][j-1]][j-1];
 }
 
-int jump(int u,unsigned long long k) {
+int jump(int u,uint64_t k) {
     for(int j=0;j<L;j++)
         if(k>>j&1) u=up[u][j];
     return u;

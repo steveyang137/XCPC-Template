@@ -4,7 +4,7 @@
 class SegTree {
     struct Node {
         array<int,2> son;
-        long long sum;
+        int sum;
     } tr[M];
 
 #define mid (((pr-pl)>>1)+pl)
@@ -16,7 +16,7 @@ class SegTree {
     public:
     void init() { tot=0,tr[0]={}; }
 
-    void modify(int &p,long long pl,long long pr,long long k,long long d) {
+    void modify(int &p,int pl,int pr,int k,int d) {
         if(!p) p=++tot,tr[p]={};
         tr[p].sum+=d;
         if(pl==pr) return;
@@ -24,7 +24,7 @@ class SegTree {
         else modify(rs,mid+1,pr,k,d);
     }
 
-    long long query(int p,long long pl,long long pr,long long l,long long r) {
+    int query(int p,int pl,int pr,int l,int r) {
         if(!p||r<pl||pr<l) return 0;
         if(l<=pl&&pr<=r) return tr[p].sum;
         return query(ls,pl,mid,l,r)+query(rs,mid+1,pr,l,r);

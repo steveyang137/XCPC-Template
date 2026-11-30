@@ -5,7 +5,7 @@ class SegTree {
     public:
     struct Node {
         array<int,2> son;
-        long long sum;
+        int sum;
     } tr[M];
 
 #define mid (((pr-pl)>>1)+pl)
