@@ -1,0 +1,113 @@
+\documentclass[UTF8,fontset=none,heading=true]{ctexart}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,booktabs,enumitem}
+\usepackage{fancyhdr,needspace}
+\usepackage{xcolor,listings,fvextra,etoolbox}
+\usepackage[unicode,hidelinks]{hyperref}
+\input{config.tex}
+
+\NotebookFonts
+\geometry{paper=\NotebookPaper,includeheadfoot,headheight=12pt,headsep=4pt,
+  footskip=13pt}
+\expandafter\geometry\expandafter{\NotebookMargins}
+\setlength{\columnsep}{\NotebookColumnGap}
+\pagestyle{fancy}
+\NotebookPageStyle
+\hypersetup{pdftitle={\NotebookTitle},pdfauthor={\NotebookSchool},
+  bookmarksdepth=\NotebookTocDepth}
+\setcounter{tocdepth}{\NotebookTocDepth}
+\setcounter{secnumdepth}{3}
+\setlist{nosep}
+\raggedbottom
+
+\ctexset{
+  section={format=\raggedright\large\bfseries,beforeskip=1.1ex,afterskip=0.45ex},
+  subsection={format=\raggedright\normalsize\bfseries,beforeskip=0.9ex,afterskip=0.35ex},
+  subsubsection={format=\raggedright\small\bfseries,beforeskip=0.85ex,afterskip=0.3ex},
+  paragraph={runin=false,indent=0pt,format=\raggedright\small\bfseries,
+    beforeskip=0.75ex,afterskip=0.25ex},
+  subparagraph={runin=false,indent=0pt,format=\raggedright\small\bfseries,
+    beforeskip=0.65ex,afterskip=0.25ex},
+}
+\newcommand{\NotebookHeading}[2]{%
+  \par
+  \ifstrequal{#1}{section}{\needspace{8\baselineskip}}{\needspace{4\baselineskip}}%
+  \csname #1\endcsname{#2}%
+}
+
+% 收紧目录缩进，为双栏中的深层标题和页码留出位置。
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{1.6em}}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{0.8em}{2.4em}}
+\renewcommand*{\l@subsubsection}{\@dottedtocline{3}{1.6em}{3.2em}}
+\renewcommand*{\l@paragraph}{\@dottedtocline{4}{2.4em}{0em}}
+\renewcommand*{\l@subparagraph}{\@dottedtocline{5}{3.2em}{0em}}
+\makeatother
+
+\lstset{
+  basicstyle=\NotebookCodeFont,
+  keywordstyle=\bfseries\color{\NotebookKeywordColor},
+  commentstyle=\itshape\color{\NotebookCommentColor},
+  stringstyle=\color{\NotebookStringColor},
+  numberstyle=\scriptsize\color{\NotebookLineNumberColor},
+  numbersep=4pt,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  showstringspaces=false,
+  showlines=true,
+  breaklines=true,
+  breakatwhitespace=false,
+  breakautoindent=false,
+  breakindent=0pt,
+  postbreak=\mbox{\ensuremath{\hookrightarrow}\enspace},
+  aboveskip=2pt,
+  belowskip=3pt,
+  upquote=true
+}
+\ifNotebookLineNumbers
+  \lstset{numbers=left,xleftmargin=1.7em}
+\else
+  \lstset{numbers=none}
+\fi
+
+% listings normally breaks between tokens. For a token wider than the
+% column, keep its lexer style but also allow breaks between its characters.
+\makeatletter
+\ExplSyntaxOn
+\cs_new_protected:Npn \NotebookOutputListingToken {
+  \lst@ifbreaklines
+    \ifdim \wd\@tempboxa > \dimexpr\linewidth-2em\relax
+      \exp_args:No \tl_map_inline:nn {\the\lst@token} {
+        \hbox{\lsthk@OutputBox ##1}\lst@@discretionary
+      }
+    \else
+      \lst@OutputBox\@tempboxa
+    \fi
+  \else
+    \lst@OutputBox\@tempboxa
+  \fi
+}
+\ExplSyntaxOff
+\patchcmd{\lst@CalcLostSpaceAndOutput}
+  {\lst@OutputBox\@tempboxa}{\NotebookOutputListingToken}{}{%
+  \PackageWarningNoLine{notebook}{Unable to enable breaks inside oversized listing tokens}}
+\makeatother
+
+\newcommand{\NotebookText}[1]{%
+  \VerbatimInput[formatcom=\NotebookCodeFont,obeytabs,tabsize=4,
+    breaklines,breakanywhere,samepage=false,
+    breaksymbolleft={\ensuremath{\hookrightarrow}},breaksymbolright={},
+    listparameters={\setlength{\topsep}{2pt}}]{#1}%
+}
+
+\begin{document}
+\ifnum\NotebookColumns=2\relax\twocolumn\fi
+\NotebookBodyFont
+{\noindent\Large\bfseries\NotebookTitle\par}
+\vspace{0.3ex}
+\tableofcontents
+\par\medskip
+\InputIfFileExists{build/contents.tex}{}{%
+  \PackageError{notebook}{Missing build/contents.tex}{Run make generate or python generate.py.}}
+\end{document}

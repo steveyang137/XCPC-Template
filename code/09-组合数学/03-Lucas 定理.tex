@@ -1,0 +1,8 @@
+% Lucas 定理
+\noindent 优先级 A。\par
+$p$ 为质数时，将 $n,k$ 写成 $p$ 进制。
+\[
+  \binom nk\equiv\prod_i\binom{n_i}{k_i}\pmod p.
+\]
+若任何一位 $k_i>n_i$，结果为零。可在 $[0,p-1]$ 内预处理阶乘和逆阶乘，
+每次询问 $O(\log_p n)$。

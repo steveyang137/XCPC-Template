@@ -1,0 +1,13 @@
+// 线段相交
+// 优先级 S
+// 共用 P、cross、dot、sgn。包含端点相交与共线重叠。
+bool on(P a,P b,P p) {
+    return !sgn(cross(a,b,p))&&sgn(dot(p-a,p-b))<=0;
+}
+
+bool intersect(P a,P b,P c,P d) {
+    int x=sgn(cross(a,b,c)),y=sgn(cross(a,b,d));
+    int u=sgn(cross(c,d,a)),v=sgn(cross(c,d,b));
+    if(x*y<0&&u*v<0) return 1;
+    return on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b);
+}

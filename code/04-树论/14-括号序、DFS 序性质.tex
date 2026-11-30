@@ -1,0 +1,11 @@
+% 括号序、DFS 序性质
+\noindent 优先级 A。\par
+\begin{itemize}
+\item 只记进入时刻时，子树 $u$ 的连续区间为
+  $[\mathrm{dfn}_u,\mathrm{dfn}_u+\mathrm{siz}_u-1]$，可转成区间修改与查询。
+\item 进入与退出各记一次，$u$ 是 $v$ 的祖先当且仅当
+  $\mathrm{in}_u\le\mathrm{in}_v\le\mathrm{out}_v\le\mathrm{out}_u$。
+\item 树上莫队维护点的出现奇偶性。令 $\mathrm{in}_u\le\mathrm{in}_v$。
+  若 $u$ 为祖先，取 $[\mathrm{in}_u,\mathrm{in}_v]$；否则取
+  $[\mathrm{out}_u,\mathrm{in}_v]$ 并补计 $\mathrm{LCA}(u,v)$。
+\end{itemize}

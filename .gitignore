@@ -1,0 +1,39 @@
+/build/
+
+# LaTeX generated files
+*.aux
+*.log
+*.toc
+*.out
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+*.bbl
+*.blg
+/ICPC-Notebook.pdf
+/main.pdf
+
+# Python and editors
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local test builds
+/tests/bin/
+*.exe
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dSYM/
+a.out

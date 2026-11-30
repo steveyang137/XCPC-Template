@@ -1,0 +1,38 @@
+// 带修莫队
+// 优先级 B*
+// 带单点修改的区间不同值数。初值、修改值均已离散化。
+struct Q { int l,r,t,id; };
+struct U { int x,v; };
+int cnt[N],ans[M];
+
+void solve(int n,int m,int a[],Q q[],U u[]) {
+    int b=max(1LL,(long long)pow(n,2.0/3));
+    sort(q+1,q+m+1,[&](Q x,Q y) {
+        int a=(x.l-1)/b,c=(y.l-1)/b;
+        if(a!=c) return a<c;
+        a=(x.r-1)/b,c=(y.r-1)/b;
+        if(a!=c) return a<c;
+        return x.t<y.t;
+    });
+    fill(cnt,cnt+N,0);
+    int l=1,r=0,t=0,cur=0;
+    auto add=[&](int i) { cur+=++cnt[a[i]]==1; };
+    auto del=[&](int i) { cur-=--cnt[a[i]]==0; };
+    auto upd=[&](int id) {
+        auto &[x,v]=u[id];
+        if(l<=x&&x<=r) del(x);
+        swap(a[x],v);
+        if(l<=x&&x<=r) add(x);
+    };
+    for(int i=1;i<=m;i++) {
+        auto [x,y,k,id]=q[i];
+        while(t<k) upd(++t);
+        while(t>k) upd(t--);
+        while(l>x) add(--l);
+        while(r<y) add(++r);
+        while(l<x) del(l++);
+        while(r>y) del(r--);
+        ans[id]=cur;
+    }
+    while(t) upd(t--); // 恢复初始数组和修改记录
+}

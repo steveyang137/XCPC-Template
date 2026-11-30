@@ -1,0 +1,44 @@
+% 封头信息。队伍名留空时，页眉右侧为空。
+\newcommand{\NotebookSchool}{Jilin University}
+\newcommand{\NotebookTeam}{}
+\newcommand{\NotebookTitle}{ICPC / CCPC 算法模板}
+
+% 纸张和版心。栏数填写 1 或 2。
+\newcommand{\NotebookPaper}{a4paper}
+\newcommand{\NotebookMargins}{left=10mm,right=10mm,top=8mm,bottom=8mm}
+\newcommand{\NotebookColumns}{2}
+\newcommand{\NotebookColumnGap}{6mm}
+\newcommand{\NotebookBodyFont}{\small}
+\newcommand{\NotebookCodeFont}{\fontsize{8}{10}\selectfont\ttfamily}
+\newcommand{\NotebookTocDepth}{5}
+
+% 这些字体文件随 TeX Live 提供。也可填写系统中已安装的字体族名。
+\newcommand{\NotebookFonts}{%
+  \setmonofont{lmmono10-regular.otf}[
+    ItalicFont=lmmono10-italic.otf,
+    BoldFont=lmmonolt10-bold.otf,
+    BoldItalicFont=lmmonolt10-boldoblique.otf]%
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,
+    ItalicFont=FandolKai-Regular.otf]%
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]%
+  \setCJKmonofont{FandolFang-Regular.otf}[ItalicFont=FandolFang-Regular.otf,
+    BoldFont=FandolFang-Regular.otf]%
+}
+
+% 行号开关改为 \NotebookLineNumbersfalse 即可关闭。
+\newif\ifNotebookLineNumbers
+\NotebookLineNumberstrue
+\newcommand{\NotebookKeywordColor}{black}
+\newcommand{\NotebookCommentColor}{black!75}
+\newcommand{\NotebookStringColor}{black}
+\newcommand{\NotebookLineNumberColor}{black!65}
+
+% fancyhdr 的 L、C、R 分别表示左、中、右；空参数可关闭对应位置。
+\newcommand{\NotebookPageStyle}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\NotebookSchool}%
+  \fancyhead[R]{\footnotesize\NotebookTeam}%
+  \fancyfoot[C]{\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0.3pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
