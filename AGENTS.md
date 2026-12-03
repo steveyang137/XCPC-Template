@@ -140,7 +140,7 @@ for(int i=1;i<=n;i++) {
 - 普通队列使用 `queue`。
 - 普通栈使用 `stack`。
 - 优先队列使用 `priority_queue`。
-- 单调队列使用 `vector`，通过下标等方式维护队头，不使用 `erase(begin())` 实现出队。
+- 单调队列使用 `vector`，队尾用 `push_back`、`pop_back`，过期队头用 `++l` 跳过。可用 `reserve` 预留容量。
 - 可变长度序列允许使用 `vector`。
 - 允许使用 `set`、`map`、`bitset` 等标准库容器。
 - 线段树、复杂 Trie、可持久化数据结构等优先使用定长节点数组。
